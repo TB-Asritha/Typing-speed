@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Typing Speed Test</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #fceabb, #e0c3fc, #c2e9fb);
+        min-height: 100vh;
+        margin: 0;
+        padding: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .main {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 600px;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        text-align: center;
+        position: relative;
+    }
+
+    .container h2::before {
+        content: "⌨️✨ ";
+    }
+    .container h2::after {
+        content: " ✨⌨️";
+    }
+
+    #text {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    textarea {
+        width: 80%;
+        height: 120px;
+        font-size: 16px;
+        padding: 10px;
+        margin: auto;
+        display: block;
+        border-radius: 10px;
+        border: 2px solid #ccc;
+    }
+
+    button {
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .start { background: #81c784; color: white; }
+    .end { background: #e57373; color: white; }
+
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        white-space: pre-line;
+    }
+
+    .history {
+        width: 260px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        height: fit-content;
+    }
+
+    .history h3::before {
+        content: "📜 ";
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background: #f3f3f3;
+        margin-bottom: 10px;
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<div class="main">
+
+    <!-- Typing Test -->
+    <div class="container">
+        <h2>Typing Speed Test</h2>
+        <p id="text">Click Start to begin ✍️</p>
+
+        <textarea id="input" placeholder="Start typing here..." disabled></textarea><br>
+
+        <button class="start" onclick="startTest()">Start 🚀</button>
+        <button class="end" onclick="endTest()" id="endBtn" disabled>End 🏁</button>
+
+        <div id="result"></div>
+    </div>
+
+    <!-- History -->
+    <div class="history">
+        <h3>Previous Records</h3>
+        <ul id="records"></ul>
+    </div>
+
+</div>
+
+<script>
+const sentences = [
+    "Practice typing every day to improve your speed and accuracy ✨",
+    "JavaScript is a powerful language for web development 💻",
+    "Learning to code requires patience and consistent practice 🧠",
+    "Typing speed improves with regular practice and focus ⏱️",
+    "Frontend development uses HTML CSS and JavaScript 🎨"
+];
+
+let startTime;
+let testSentence = "";
+
+function startTest() {
+    testSentence = sentences[Math.floor(Math.random() * sentences.length)];
+    document.getElementById("text").innerText = testSentence;
+    document.getElementById("input").value = "";
+    document.getElementById("result").innerText = "";
+    document.getElementById("input").disabled = false;
+    document.getElementById("endBtn").disabled = false;
+    document.getElementById("input").focus();
+    startTime = new Date().getTime();
+}
+
+function endTest() {
+    const endTime = new Date().getTime();
+    const timeTaken = (endTime - startTime) / 1000;
+
+    const typedText = document.getElementById("input").value.trim();
+    const words = typedText.split(/\s+/).length;
+    const wpm = Math.round((words / timeTaken) * 60);
+
+    document.getElementById("result").innerText =
+        `⏱ Time Taken: ${timeTaken.toFixed(2)} seconds
+📊 Words Per Minute: ${wpm}`;
+
+    addRecord(timeTaken, wpm);
+
+    document.getElementById("input").disabled = true;
+    document.getElementById("endBtn").disabled = true;
+}
+
+function addRecord(time, wpm) {
+    const record = document.createElement("li");
+    record.innerText = `⏱ ${time.toFixed(2)}s | 📊 ${wpm} WPM`;
+    document.getElementById("records").prepend(record);
+}
+
+document.getElementById("input").addEventListener("input", function () {
+    if (this.value.trim() === testSentence) {
+        endTest();
+    }
+});
+</script>
+
+</body>
+</html>
+
